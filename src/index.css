@@ -6,6 +6,25 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(85, 168, 255, 0.8);
+  outline-offset: 2px;
+}
+
 html,
 body,
 #root {
@@ -22,6 +41,10 @@ body,
     radial-gradient(ellipse at 18% 16%, rgba(35, 136, 255, 0.2), transparent 34%),
     radial-gradient(ellipse at 82% 86%, rgba(44, 75, 186, 0.17), transparent 38%),
     linear-gradient(145deg, #091321 0%, #0e1621 48%, #101a2b 100%);
+}
+
+.dark {
+  color-scheme: dark;
 }
 
 .nokso-auth-page::before {
@@ -94,19 +117,13 @@ body,
 
 /* Telegram Vector Doodle Wallpaper Overlay */
 .tg-doodle-dark {
-  background-color: #0e1621;
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(51, 144, 236, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(124, 58, 237, 0.07) 0%, transparent 45%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 28l12-6-4 13-8-7z'/%3E%3Ccircle cx='88' cy='32' r='8'/%3E%3Cpath d='M138 22c5-4 12 0 12 6 0 7-12 13-12 13s-12-6-12-13c0-6 7-10 12-6z'/%3E%3Cpath d='M30 88c0-8 14-8 14 0v8H30v-8z'/%3E%3Cpath d='M86 78l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1z'/%3E%3Cpath d='M145 86a10 10 0 1 1-10-10'/%3E%3Cpath d='M24 146h18v12H24z'/%3E%3Cpath d='M90 138l10 16H80z'/%3E%3Ccircle cx='146' cy='144' r='9'/%3E%3Cpath d='M142 144l3 3 6-6'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: auto, auto, 180px 180px;
+  background-color: #0b121b;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(77, 145, 210, 0.08), transparent 58%);
 }
 
 .tg-doodle-light {
-  background-image:
-    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.45) 0%, transparent 50%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%2317212b' stroke-opacity='0.06' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 28l12-6-4 13-8-7z'/%3E%3Ccircle cx='88' cy='32' r='8'/%3E%3Cpath d='M138 22c5-4 12 0 12 6 0 7-12 13-12 13s-12-6-12-13c0-6 7-10 12-6z'/%3E%3Cpath d='M86 78l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1z'/%3E%3Cpath d='M90 138l10 16H80z'/%3E%3Ccircle cx='146' cy='144' r='9'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: auto, 180px 180px;
+  background-color: #eaf1f7;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.75), transparent 62%);
 }
 
 /* Animated Emoji Keyframes */

@@ -9,6 +9,7 @@ interface AuthModalProps {
   theme: ThemePalette;
   lang: Language;
   phoneOtpEnabled: boolean;
+  phoneOtpMode: 'demo' | 'disabled';
   countries: CountryInfo[];
   accountsVault: AccountVaultEntry[];
   activeUserId?: string;
@@ -23,6 +24,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   theme,
   lang,
   phoneOtpEnabled,
+  phoneOtpMode,
   countries,
   accountsVault,
   activeUserId,
@@ -56,7 +58,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setError('');
     setLoading(true);
     try {
-      const res = await apiFetch<{ ok: boolean; devOtpCode: string; isNewUser: boolean }>(
+      const res = await apiFetch<{
+        ok: boolean;
+        devOtpCode: string;
+        isNewUser: boolean;
+        mode: 'demo';
+      }>(
         '/api/auth/request-code',
         { method: 'POST', json: { phone: fullPhone } }
       );
@@ -195,6 +202,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
         )}
 
+        {phoneOtpMode === 'demo' && (
+          <div className="mb-5 flex gap-3 rounded-2xl border border-sky-300/15 bg-sky-300/[0.07] p-3.5 text-sky-100">
+            <Smartphone size={19} className="mt-0.5 shrink-0 text-sky-300" />
+            <div>
+              <p className="text-xs font-bold">{isFa ? 'حالت تست فعال است' : 'Test mode is active'}</p>
+              <p className="mt-1 text-[11px] leading-5 text-sky-100/70">
+                {isFa
+                  ? 'هیچ پیامکی ارسال نمی‌شود؛ کد آزمایشی فقط برای بررسی ورود نمایش داده خواهد شد.'
+                  : 'No SMS is sent. A test code will appear here so you can try the sign-in flow.'}
+              </p>
+            </div>
+          </div>
+        )}
+
         {!phoneOtpEnabled && (
           <div className="mb-5 flex gap-3 rounded-2xl border border-amber-300/15 bg-amber-300/[0.07] p-3.5 text-amber-100">
             <AlertCircle size={19} className="mt-0.5 shrink-0 text-amber-300" />
@@ -304,12 +325,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <form onSubmit={handleVerifyCode} className="space-y-3">
             <div
               className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"
-              style={{ backgroundColor: `${theme.accent}20`, color: theme.accent }}
+              style={{
+                backgroundColor: `${theme.accent}20`,
+                color: theme.accent,
+                border: `1px solid ${theme.accent}25`,
+              }}
             >
               <Smartphone size={15} />
               <span>
-                {isFa ? `کد تأیید برای +${fullPhone}:` : `Verification OTP for +${fullPhone}:`}{' '}
-                <strong className="font-mono text-sm">{devOtpHint}</strong>
+                {isFa
+                  ? `کد آزمایشی برای +${fullPhone} (پیامک نشده):`
+                  : `Test code for +${fullPhone} (not sent):`}{' '}
+                <strong className="font-mono text-sm tracking-wider">{devOtpHint}</strong>
               </span>
             </div>
 

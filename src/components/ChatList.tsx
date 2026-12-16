@@ -513,10 +513,10 @@ export const ChatList: React.FC<ChatListProps> = ({
             return (
               <div
                 key={thread.id}
-                className="relative flex min-h-[72px] w-full items-center gap-2 px-3 py-2 transition-colors hover:bg-white/[0.03]"
+                className="relative mx-2 my-1 flex min-h-[72px] w-[calc(100%-1rem)] items-center gap-2 rounded-2xl border px-3 py-2 transition-all duration-200 hover:-translate-y-px hover:bg-white/[0.035]"
                 style={{
-                  backgroundColor: isSelected ? `${theme.accent}18` : 'transparent',
-                  borderBottom: `1px solid ${theme.divider}`,
+                  backgroundColor: isSelected ? `${theme.accent}12` : 'transparent',
+                  borderColor: isSelected ? `${theme.accent}38` : 'transparent',
                 }}
               >
                 <button

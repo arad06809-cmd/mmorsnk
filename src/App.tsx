@@ -137,6 +137,7 @@ export function App() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [phoneOtpEnabled, setPhoneOtpEnabled] = useState(false);
+  const [phoneOtpMode, setPhoneOtpMode] = useState<'demo' | 'disabled'>('disabled');
 
   // Live Call Overlay + Real MediaStream
   const [activeCall, setActiveCall] = useState<{
@@ -335,10 +336,17 @@ export function App() {
     let active = true;
     (async () => {
       try {
-        const authConfig = await apiFetch<{ quickDemoAllowed: boolean; phoneOtpEnabled: boolean }>(
+        const authConfig = await apiFetch<{
+          quickDemoAllowed: boolean;
+          phoneOtpEnabled: boolean;
+          phoneOtpMode: 'demo' | 'disabled';
+        }>(
           '/api/auth/config'
         );
-        if (active) setPhoneOtpEnabled(authConfig.phoneOtpEnabled);
+        if (active) {
+          setPhoneOtpEnabled(authConfig.phoneOtpEnabled);
+          setPhoneOtpMode(authConfig.phoneOtpMode);
+        }
 
         const existingToken = getAuthToken();
         if (existingToken) {
@@ -557,6 +565,7 @@ export function App() {
               theme={theme}
               lang={lang}
               phoneOtpEnabled={phoneOtpEnabled}
+              phoneOtpMode={phoneOtpMode}
               countries={countries}
               accountsVault={accountsVault}
               onAuthenticated={async (token, user) => {
@@ -1092,6 +1101,7 @@ export function App() {
         theme={theme}
         lang={lang}
         phoneOtpEnabled={phoneOtpEnabled}
+        phoneOtpMode={phoneOtpMode}
         countries={countries}
         accountsVault={accountsVault}
         activeUserId={currentUser.id}

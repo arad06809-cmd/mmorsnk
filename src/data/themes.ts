@@ -1,27 +1,27 @@
 import { ThemeId, ThemePalette } from '../types';
 
-// Dark-first theme registry ported from TMessagesProj .attheme assets
+// Nexo's original midnight palette and companion themes.
 export const THEMES: Record<ThemeId, ThemePalette> = {
   darkblue: {
     id: 'darkblue',
-    name: 'Telegram Dark',
+    name: 'Nokso Midnight',
     isDark: true,
-    windowBg: '#17212b',
-    sidebarBg: '#17212b',
-    surfaceSecondary: '#0e1621',
-    actionBarBg: '#1f2936',
+    windowBg: '#101923',
+    sidebarBg: '#0d141e',
+    surfaceSecondary: '#151f2c',
+    actionBarBg: '#111b27',
     actionBarText: '#ffffff',
-    textPrimary: '#f5f5f5',
-    textSecondary: '#7e90a3',
-    accent: '#5288c1',
-    divider: '#101821',
-    chatWallpaper: '#0e1621',
-    inBubble: '#182533',
+    textPrimary: '#f2f6fb',
+    textSecondary: '#94a3b5',
+    accent: '#55a8ff',
+    divider: '#202b39',
+    chatWallpaper: '#0b121b',
+    inBubble: '#192633',
     inText: '#f5f5f5',
-    outBubble: '#2b5278',
+    outBubble: '#17456a',
     outText: '#ffffff',
-    unreadBadge: '#4d90d6',
-    messagePanelBg: '#17212b',
+    unreadBadge: '#438fe0',
+    messagePanelBg: '#101923',
   },
   night: {
     id: 'night',

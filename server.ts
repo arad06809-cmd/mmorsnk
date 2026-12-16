@@ -227,9 +227,13 @@ async function startServer() {
 
   // ================= AUTH & SESSIONS =================
   app.get('/api/auth/config', (_req, res) => {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const demoPhone = (process.env.NOKSO_DEMO_OTP_PHONE || '').replace(/\D/g, '');
+    const demoOtpReady = process.env.NOKSO_DEMO_OTP === 'true' && demoPhone.length >= 7;
     res.json({
-      quickDemoAllowed: process.env.NODE_ENV !== 'production' && process.env.NOKSO_DEMO_AUTH === 'true',
-      phoneOtpEnabled: process.env.NODE_ENV !== 'production',
+      quickDemoAllowed: !isProduction && process.env.NOKSO_DEMO_AUTH === 'true',
+      phoneOtpEnabled: !isProduction || demoOtpReady,
+      phoneOtpMode: isProduction ? (demoOtpReady ? 'demo' : 'disabled') : 'demo',
     });
   });
 
@@ -258,8 +262,11 @@ async function startServer() {
   });
 
   app.post('/api/auth/request-code', (req, res) => {
-    if (process.env.NODE_ENV === 'production') {
-      res.status(503).json({ error: 'SMS verification is not configured for this deployment' });
+    const isProduction = process.env.NODE_ENV === 'production';
+    const demoPhone = (process.env.NOKSO_DEMO_OTP_PHONE || '').replace(/\D/g, '');
+    const demoOtpReady = process.env.NOKSO_DEMO_OTP === 'true' && demoPhone.length >= 7;
+    if (isProduction && !demoOtpReady) {
+      res.status(503).json({ error: 'Test OTP mode is not enabled for this deployment' });
       return;
     }
     const phone = String(req.body?.phone || '').replace(/\D/g, '');
@@ -267,14 +274,22 @@ async function startServer() {
       res.status(400).json({ error: 'Valid phone number required' });
       return;
     }
+    if (isProduction && phone !== demoPhone) {
+      res.status(403).json({ error: 'Demo OTP is restricted to the configured test phone number' });
+      return;
+    }
     const code = String(crypto.randomInt(10000, 99999));
     const existing = db.get().users.find((u) => u.phone === phone);
+    if (isProduction && existing?.role === 'admin') {
+      res.status(403).json({ error: 'Choose a dedicated non-admin test account' });
+      return;
+    }
     pendingCodes.set(phone, {
       code,
       userId: existing?.id,
       expiresAt: Date.now() + 5 * 60_000,
     });
-    res.json({ ok: true, devOtpCode: code, isNewUser: !existing });
+    res.json({ ok: true, devOtpCode: code, isNewUser: !existing, mode: 'demo' });
   });
 
   app.post('/api/auth/verify-code', (req, res) => {
