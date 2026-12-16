@@ -17,5 +17,3 @@ services:
         value: /var/data
       - key: NOKSO_DEMO_OTP
         value: "true"
-      - key: NOKSO_DEMO_OTP_PHONE
-        value: "15555550123"

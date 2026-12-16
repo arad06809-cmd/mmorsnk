@@ -228,8 +228,7 @@ async function startServer() {
   // ================= AUTH & SESSIONS =================
   app.get('/api/auth/config', (_req, res) => {
     const isProduction = process.env.NODE_ENV === 'production';
-    const demoPhone = (process.env.NOKSO_DEMO_OTP_PHONE || '').replace(/\D/g, '');
-    const demoOtpReady = process.env.NOKSO_DEMO_OTP === 'true' && demoPhone.length >= 7;
+    const demoOtpReady = process.env.NOKSO_DEMO_OTP === 'true';
     res.json({
       quickDemoAllowed: !isProduction && process.env.NOKSO_DEMO_AUTH === 'true',
       phoneOtpEnabled: !isProduction || demoOtpReady,
@@ -263,8 +262,7 @@ async function startServer() {
 
   app.post('/api/auth/request-code', (req, res) => {
     const isProduction = process.env.NODE_ENV === 'production';
-    const demoPhone = (process.env.NOKSO_DEMO_OTP_PHONE || '').replace(/\D/g, '');
-    const demoOtpReady = process.env.NOKSO_DEMO_OTP === 'true' && demoPhone.length >= 7;
+    const demoOtpReady = process.env.NOKSO_DEMO_OTP === 'true';
     if (isProduction && !demoOtpReady) {
       res.status(503).json({ error: 'Test OTP mode is not enabled for this deployment' });
       return;
@@ -272,10 +270,6 @@ async function startServer() {
     const phone = String(req.body?.phone || '').replace(/\D/g, '');
     if (phone.length < 7) {
       res.status(400).json({ error: 'Valid phone number required' });
-      return;
-    }
-    if (isProduction && phone !== demoPhone) {
-      res.status(403).json({ error: 'Demo OTP is restricted to the configured test phone number' });
       return;
     }
     const code = String(crypto.randomInt(10000, 99999));

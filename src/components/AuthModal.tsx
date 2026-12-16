@@ -209,8 +209,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <p className="text-xs font-bold">{isFa ? 'حالت تست فعال است' : 'Test mode is active'}</p>
               <p className="mt-1 text-[11px] leading-5 text-sky-100/70">
                 {isFa
-                  ? 'هیچ پیامکی ارسال نمی‌شود؛ کد آزمایشی فقط برای بررسی ورود نمایش داده خواهد شد.'
-                  : 'No SMS is sent. A test code will appear here so you can try the sign-in flow.'}
+                  ? 'هر شماره‌ای برای تست پذیرفته می‌شود؛ پیامک واقعی نمی‌رود و کد همین‌جا نمایش داده می‌شود.'
+                  : 'Any number works in test mode. No SMS is sent; the code appears here.'}
               </p>
             </div>
           </div>
