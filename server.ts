@@ -24,6 +24,7 @@ if (!fs.existsSync(UPLOAD_DIR)) {
 
 // Ephemeral OTP store in memory
 const pendingCodes = new Map<string, { code: string; userId?: string; expiresAt: number }>();
+const isDemoOtpEnabled = () => process.env.NOKSO_DEMO_OTP !== 'false';
 
 interface AuthedRequest extends Request {
   user?: ServerUser;
@@ -228,7 +229,7 @@ async function startServer() {
   // ================= AUTH & SESSIONS =================
   app.get('/api/auth/config', (_req, res) => {
     const isProduction = process.env.NODE_ENV === 'production';
-    const demoOtpReady = process.env.NOKSO_DEMO_OTP === 'true';
+    const demoOtpReady = isDemoOtpEnabled();
     res.json({
       quickDemoAllowed: !isProduction && process.env.NOKSO_DEMO_AUTH === 'true',
       phoneOtpEnabled: !isProduction || demoOtpReady,
@@ -262,7 +263,7 @@ async function startServer() {
 
   app.post('/api/auth/request-code', (req, res) => {
     const isProduction = process.env.NODE_ENV === 'production';
-    const demoOtpReady = process.env.NOKSO_DEMO_OTP === 'true';
+    const demoOtpReady = isDemoOtpEnabled();
     if (isProduction && !demoOtpReady) {
       res.status(503).json({ error: 'Test OTP mode is not enabled for this deployment' });
       return;

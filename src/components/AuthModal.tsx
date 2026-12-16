@@ -225,8 +225,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </p>
               <p className="mt-1 text-[11px] leading-5 text-amber-100/70">
                 {isFa
-                  ? 'سرویس ارسال کد روی سرور تنظیم نشده؛ به همین دلیل دکمهٔ ارسال غیرفعال است. مدیر نکسو باید سرویس پیامک را متصل کند.'
-                  : 'The server has no SMS provider configured, so sending a code is unavailable. The app administrator needs to connect one.'}
+                  ? 'ورود آزمایشی روی سرور فعال نیست. مدیر نکسو باید حالت تست را فعال کند.'
+                  : 'Test sign-in is disabled on this server. The app administrator needs to enable test mode.'}
               </p>
             </div>
           </div>
@@ -307,11 +307,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   : 'Sending code...'
                 : isFa
                   ? phoneOtpEnabled
-                    ? 'ارسال کد تأیید'
-                    : 'ارسال کد فعلاً در دسترس نیست'
+                    ? 'ورود'
+                    : 'ورود در دسترس نیست'
                   : phoneOtpEnabled
-                    ? 'Send verification code'
-                    : 'Code delivery is unavailable'}
+                    ? 'Sign in'
+                    : 'Sign-in unavailable'}
               {phoneOtpEnabled && <ArrowLeft size={17} />}
             </button>
             <div className="flex items-center justify-center gap-2 pt-2 text-[11px]" style={{ color: theme.textSecondary }}>
