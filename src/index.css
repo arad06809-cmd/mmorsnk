@@ -16,6 +16,34 @@ body,
   -webkit-font-smoothing: antialiased;
 }
 
+.nokso-auth-page {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 18% 16%, rgba(35, 136, 255, 0.2), transparent 34%),
+    radial-gradient(ellipse at 82% 86%, rgba(44, 75, 186, 0.17), transparent 38%),
+    linear-gradient(145deg, #091321 0%, #0e1621 48%, #101a2b 100%);
+}
+
+.nokso-auth-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  content: "";
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .nokso-auth-page {
+    background:
+      radial-gradient(ellipse at 50% 2%, rgba(35, 136, 255, 0.23), transparent 40%),
+      linear-gradient(160deg, #091321 0%, #0e1621 54%, #101a2b 100%);
+  }
+}
+
 /* Thin Telegram-style scrollbars */
 ::-webkit-scrollbar {
   width: 5px;

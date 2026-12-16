@@ -502,40 +502,78 @@ export function App() {
   if (!currentUser) {
     return (
       <div
-        className="flex h-[100dvh] w-screen flex-col items-center justify-center overflow-y-auto p-4"
-        style={{ backgroundColor: theme.windowBg, color: theme.textPrimary }}
+        className="nokso-auth-page relative flex min-h-[100dvh] w-screen items-center justify-center overflow-x-hidden overflow-y-auto px-4 py-10 sm:px-8"
+        style={{ color: theme.textPrimary }}
       >
         {installControl}
-        <div className="mb-5 text-center">
-          <div
-            className="mx-auto mb-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-3xl shadow-xl"
-            style={{ backgroundColor: theme.accent }}
-          >
-            <img src="/icon-192.png" alt="" className="h-full w-full" />
-          </div>
-          <h1 className="text-2xl font-extrabold">نکسو</h1>
-          <p className="mt-1 text-sm opacity-70">
-            {lang === 'fa' ? 'گفتگوهایت، همیشه همراهت' : 'Your conversations, always with you'}
-          </p>
+        <div className="relative z-10 grid w-full max-w-5xl items-center gap-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16">
+          <section className="hidden text-start lg:block">
+            <div className="mb-10 flex items-center gap-3">
+              <img src="/icon-192.png" alt="" className="h-14 w-14 rounded-2xl shadow-2xl" />
+              <div>
+                <p className="text-xl font-black tracking-tight">نکسو</p>
+                <p className="text-xs opacity-60">همیشه نزدیک، همیشه همراه</p>
+              </div>
+            </div>
+            <p className="mb-3 text-sm font-bold tracking-widest text-sky-300">YOUR SPACE. YOUR PEOPLE.</p>
+            <h1 className="max-w-xl text-5xl font-black leading-[1.35] tracking-tight">
+              گفت‌وگوهایت
+              <br />
+              <span className="bg-gradient-to-l from-sky-300 to-blue-500 bg-clip-text text-transparent">
+                یک قدم نزدیک‌تر
+              </span>
+            </h1>
+            <p className="mt-5 max-w-md text-base leading-8 opacity-65">
+              پیام بده، گروه بساز و با آدم‌های مهم زندگی‌ات در ارتباط بمان؛ در فضایی سریع، ساده و برای موبایل ساخته‌شده.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              {[
+                ['✦', 'چت و کانال'],
+                ['◉', 'تماس و استوری'],
+                ['⌘', 'همگام روی دستگاه‌ها'],
+              ].map(([icon, label]) => (
+                <span key={label} className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white/75 backdrop-blur-xl">
+                  <span className="me-2 text-sky-300">{icon}</span>
+                  {label}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          <section className="w-full">
+            <div className="mb-6 text-center lg:hidden">
+              <img
+                src="/icon-192.png"
+                alt="نکسو"
+                className="mx-auto mb-4 h-[76px] w-[76px] rounded-[26px] shadow-2xl shadow-blue-500/25"
+              />
+              <p className="text-[11px] font-bold tracking-[0.3em] text-sky-300">YOUR SPACE. YOUR PEOPLE.</p>
+              <h1 className="mt-2 text-3xl font-black tracking-tight">نکسو</h1>
+              <p className="mt-1 text-sm opacity-60">گفت‌وگوهایت، همیشه همراهت</p>
+            </div>
+            <AuthModal
+              open={authModalOpen}
+              canClose={false}
+              theme={theme}
+              lang={lang}
+              phoneOtpEnabled={phoneOtpEnabled}
+              countries={countries}
+              accountsVault={accountsVault}
+              onAuthenticated={async (token, user) => {
+                await bindSession(token, user as ServerUser);
+                setAuthModalOpen(false);
+              }}
+              onSwitchVaultAccount={async (entry) => {
+                const account = users.find((user) => user.id === entry.userId);
+                if (account) await bindSession(entry.token, account);
+              }}
+              onClose={() => setAuthModalOpen(false)}
+            />
+            <p className="mt-5 text-center text-[11px] leading-6 text-white/40">
+              با ادامه، شرایط استفاده و حریم خصوصی نکسو را می‌پذیری.
+            </p>
+          </section>
         </div>
-        <AuthModal
-          open={authModalOpen}
-          canClose={false}
-          theme={theme}
-          lang={lang}
-          phoneOtpEnabled={phoneOtpEnabled}
-          countries={countries}
-          accountsVault={accountsVault}
-          onAuthenticated={async (token, user) => {
-            await bindSession(token, user as ServerUser);
-            setAuthModalOpen(false);
-          }}
-          onSwitchVaultAccount={async (entry) => {
-            const account = users.find((user) => user.id === entry.userId);
-            if (account) await bindSession(entry.token, account);
-          }}
-          onClose={() => setAuthModalOpen(false)}
-        />
       </div>
     );
   }
