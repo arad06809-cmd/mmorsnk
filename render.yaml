@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nokso
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: nokso-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NOKSO_DATA_DIR
+        value: /var/data

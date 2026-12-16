@@ -1,0 +1,44 @@
+{
+  "id": "/",
+  "name": "نکسو — پیام‌رسان",
+  "short_name": "نکسو",
+  "description": "پیام‌رسان نکسو برای گفتگو، گروه‌ها و کانال‌ها",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0e1621",
+  "theme_color": "#0e1621",
+  "categories": ["communication", "social"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "گفتگوها",
+      "short_name": "گفتگوها",
+      "url": "/?section=chats",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "تماس‌ها",
+      "short_name": "تماس‌ها",
+      "url": "/?section=calls",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}
